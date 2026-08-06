@@ -1,0 +1,525 @@
+.palco {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 400px;
+  gap: 20px;
+  padding: 20px;
+  align-items: start;
+  max-width: 1720px;
+  margin: 0 auto;
+}
+
+/* --- Area video ------------------------------------------------------ */
+
+.area-video {
+  min-width: 0;
+}
+
+.ora-canta {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding: 14px 20px;
+  margin-bottom: 14px;
+  background: linear-gradient(92deg, rgba(255, 45, 111, 0.2), rgba(164, 92, 255, 0.12));
+  border: 1px solid var(--bordo);
+  border-radius: var(--r);
+}
+
+.ora-canta .etichetta {
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 0.76rem;
+  font-weight: 800;
+  color: var(--muto);
+}
+
+.ora-canta strong {
+  font-size: clamp(1.5rem, 3vw, 2.3rem);
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+}
+
+.riquadro-video {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: #000;
+  border: 1px solid var(--bordo);
+  border-radius: var(--r);
+  overflow: hidden;
+  box-shadow: var(--ombra);
+}
+
+.riquadro-video iframe,
+.riquadro-video #lettore {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.schermata-iniziale {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  gap: 6px;
+  padding: 30px;
+  background: linear-gradient(160deg, #14141f, #0a0a10);
+  z-index: 2;
+}
+
+.schermata-iniziale.nascosta {
+  display: none;
+}
+
+.schermata-iniziale .emoji-grande {
+  font-size: 4rem;
+}
+
+.schermata-iniziale h2 {
+  font-size: 1.6rem;
+}
+
+.schermata-iniziale p {
+  max-width: 42ch;
+  margin: 0 auto;
+}
+
+.barra-avanzamento {
+  height: 6px;
+  background: var(--surface-2);
+  border-radius: 999px;
+  overflow: hidden;
+  margin-top: 12px;
+}
+
+#avanzamento {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(92deg, var(--accento), var(--accento-2));
+  transition: width 0.25s linear;
+}
+
+.sotto-video {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 12px 0 16px;
+}
+
+.titolo-corrente {
+  flex: 1;
+  min-width: 0;
+}
+
+#titolo-brano {
+  font-weight: 800;
+  font-size: 1.12rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+#canale-brano {
+  font-size: 0.86rem;
+}
+
+.tempo {
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.comandi {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.gruppo-volume {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-left: auto;
+  padding: 0 6px;
+}
+
+.gruppo-volume input[type='range'] {
+  width: 128px;
+  accent-color: var(--accento);
+}
+
+/* --- Pannello laterale ----------------------------------------------- */
+
+.pannello {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  position: sticky;
+  top: 84px;
+  max-height: calc(100vh - 104px);
+  overflow: auto;
+  min-width: 0;
+}
+
+.campo {
+  display: block;
+  margin-bottom: 13px;
+}
+
+.campo span {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 6px;
+}
+
+.riga-ricerca {
+  display: flex;
+  gap: 9px;
+  margin-bottom: 11px;
+}
+
+.riga-ricerca button {
+  flex-shrink: 0;
+}
+
+.scheda > h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.mini-azione {
+  margin-left: auto;
+  font-size: 0.76rem;
+  padding: 4px 10px;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+/* --- Risultati e coda ------------------------------------------------ */
+
+.risultati {
+  margin-top: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  max-height: 46vh;
+  overflow: auto;
+}
+
+.risultato,
+.voce-coda {
+  display: flex;
+  gap: 11px;
+  align-items: center;
+  padding: 8px;
+  background: var(--surface-2);
+  border: 1px solid var(--bordo);
+  border-radius: var(--r-s);
+  text-align: left;
+  width: 100%;
+}
+
+.risultato {
+  cursor: pointer;
+  transition: border-color 0.14s, background 0.14s;
+}
+
+.risultato:hover {
+  border-color: var(--accento);
+  background: #2a2a3d;
+}
+
+.risultato img,
+.voce-coda img {
+  width: 84px;
+  height: 47px;
+  object-fit: cover;
+  border-radius: 6px;
+  flex-shrink: 0;
+  background: #000;
+}
+
+.risultato .info,
+.voce-coda .info {
+  flex: 1;
+  min-width: 0;
+}
+
+.risultato .tit,
+.voce-coda .tit {
+  font-weight: 700;
+  font-size: 0.92rem;
+  line-height: 1.25;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.risultato .meta,
+.voce-coda .meta {
+  font-size: 0.78rem;
+  color: var(--muto);
+  margin-top: 3px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.voce-coda .azioni {
+  display: grid;
+  grid-template-columns: auto auto;
+  gap: 3px;
+  flex-shrink: 0;
+}
+
+.voce-coda .azioni button {
+  padding: 4px 8px;
+  font-size: 0.82rem;
+  background: transparent;
+  border-color: transparent;
+}
+
+.voce-coda .azioni button:hover:not(:disabled) {
+  background: #33334a;
+}
+
+.voce-coda .cantante {
+  display: inline-block;
+  font-size: 0.74rem;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 999px;
+  color: #10101a;
+  margin-top: 4px;
+}
+
+.coda {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  max-height: 42vh;
+  overflow: auto;
+}
+
+.caricamento {
+  text-align: center;
+  color: var(--muto);
+  padding: 20px;
+  font-style: italic;
+}
+
+/* --- Modalità palco -------------------------------------------------- */
+/* Nasconde tutto il contorno: e' la vista da tenere durante la
+   condivisione schermo su Discord. */
+
+body.palco .pannello,
+body.palco .barra {
+  display: none;
+}
+
+body.palco .palco {
+  grid-template-columns: 1fr;
+  padding: 12px;
+  max-width: none;
+}
+
+body.palco .ora-canta strong {
+  font-size: clamp(2rem, 5vw, 3.6rem);
+}
+
+body.palco .riquadro-video {
+  max-height: calc(100vh - 250px);
+  margin: 0 auto;
+  width: 100%;
+  max-width: calc((100vh - 250px) * 16 / 9);
+}
+
+body.palco .comandi {
+  justify-content: center;
+  opacity: 0.28;
+  transition: opacity 0.2s;
+}
+
+body.palco .comandi:hover {
+  opacity: 1;
+}
+
+#esci-palco {
+  display: none;
+  position: fixed;
+  top: 14px;
+  right: 14px;
+  z-index: 60;
+  opacity: 0.3;
+}
+
+body.palco #esci-palco {
+  display: inline-flex;
+}
+
+#esci-palco:hover {
+  opacity: 1;
+}
+
+/* --- Modale dei voti -------------------------------------------------- */
+
+.votazione .intestazione-voto {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.votazione .etichetta {
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 0.76rem;
+  font-weight: 800;
+  color: var(--muto);
+}
+
+.votazione h2 {
+  font-size: 2.4rem;
+  font-weight: 900;
+  margin: 4px 0 6px;
+}
+
+.votazione .brano-votato {
+  color: var(--muto);
+  font-size: 0.92rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.rapido {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  justify-content: center;
+  padding: 10px;
+  margin-bottom: 14px;
+  border: 1px dashed var(--bordo);
+  border-radius: var(--r-s);
+  font-size: 0.86rem;
+}
+
+.rapido .mini {
+  padding: 4px 12px;
+  font-size: 0.86rem;
+}
+
+.righe-voto {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.riga-voto {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 12px;
+  background: var(--surface-2);
+  border: 2px solid transparent;
+  border-radius: var(--r-s);
+  cursor: pointer;
+}
+
+.riga-voto.attiva {
+  border-color: var(--viola);
+  background: #26263a;
+}
+
+.riga-voto .pallino {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-weight: 900;
+  color: #10101a;
+  flex-shrink: 0;
+}
+
+.riga-voto .nome-giurato {
+  font-weight: 800;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.stelle {
+  display: flex;
+  gap: 2px;
+}
+
+.stella {
+  background: transparent;
+  border: none;
+  font-size: 1.5rem;
+  line-height: 1;
+  padding: 3px 5px;
+  color: #3d3d55;
+}
+
+.stella:hover {
+  color: #6b6b90;
+  background: transparent;
+}
+
+.stella.scelta {
+  color: var(--accento-2);
+}
+
+.riepilogo {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.riepilogo .media {
+  font-size: 2rem;
+  font-weight: 900;
+  color: var(--accento-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.azioni-voto {
+  display: flex;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.azioni-voto .primario {
+  flex: 1;
+}
+
+.aiuto-tasti {
+  font-size: 0.78rem;
+  text-align: center;
+  margin: 14px 0 0;
+}
+
+@media (max-width: 1180px) {
+  .palco {
+    grid-template-columns: 1fr;
+  }
+  .pannello {
+    position: static;
+    max-height: none;
+  }
+}

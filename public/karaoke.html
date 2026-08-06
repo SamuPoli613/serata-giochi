@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Karaoke — Serata Giochi</title>
+    <link rel="stylesheet" href="/css/base.css" />
+    <link rel="stylesheet" href="/css/karaoke.css" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='26' font-size='26'>🎤</text></svg>"
+    />
+  </head>
+  <body>
+    <header class="barra">
+      <a class="logo" href="/">🎉 Serata <span>Giochi</span></a>
+      <span class="pillola">🎤 Karaoke</span>
+      <div class="spazio"></div>
+      <button id="modo-palco" class="fantasma" title="Nasconde i pannelli (tasto P)">
+        🎭 Modalità palco
+      </button>
+      <a class="bottone fantasma" href="/">← Hub</a>
+    </header>
+
+    <div class="palco">
+      <main class="area-video">
+        <div id="ora-canta" class="ora-canta">
+          <span class="etichetta">In attesa</span>
+          <strong id="nome-cantante">Aggiungi una canzone per iniziare</strong>
+        </div>
+
+        <div class="riquadro-video">
+          <div id="lettore"></div>
+          <div id="schermata-iniziale" class="schermata-iniziale">
+            <div class="emoji-grande">🎤</div>
+            <h2>Coda vuota</h2>
+            <p class="muto">
+              Cerca una canzone nel pannello a destra, scegli chi la canta e premi
+              <strong>Riproduci</strong>.
+            </p>
+          </div>
+        </div>
+
+        <div class="barra-avanzamento"><div id="avanzamento"></div></div>
+
+        <div class="sotto-video">
+          <div class="titolo-corrente">
+            <div id="titolo-brano">—</div>
+            <div id="canale-brano" class="muto"></div>
+          </div>
+          <div id="tempo" class="tempo muto">0:00 / 0:00</div>
+        </div>
+
+        <div class="comandi">
+          <button id="cmd-indietro" title="Indietro di 10 secondi">⏪ 10s</button>
+          <button id="cmd-play" class="primario grande" title="Barra spaziatrice">
+            ▶ Riproduci
+          </button>
+          <button id="cmd-avanti10" title="Avanti di 10 secondi">10s ⏩</button>
+          <button id="cmd-ricomincia" title="Riparti da capo">↺ Da capo</button>
+          <button id="cmd-prossimo" class="oro" title="Chiude il turno e apre i voti">
+            ⏭ Fine turno
+          </button>
+
+          <div class="gruppo-volume">
+            <span title="Volume">🔊</span>
+            <input id="volume" type="range" min="0" max="100" value="85" />
+          </div>
+
+          <button id="cmd-fullscreen" class="fantasma" title="Schermo intero">⛶</button>
+        </div>
+      </main>
+
+      <aside class="pannello">
+        <section class="scheda blocco-ricerca">
+          <h2>Aggiungi una canzone</h2>
+
+          <label class="campo">
+            <span class="muto">Chi la canta</span>
+            <select id="scelta-cantante"></select>
+          </label>
+
+          <form id="form-ricerca" class="riga-ricerca">
+            <input
+              id="query"
+              type="search"
+              placeholder="Titolo, artista o link YouTube…"
+              autocomplete="off"
+            />
+            <button class="primario" type="submit">Cerca</button>
+          </form>
+
+          <label class="riga-check">
+            <input id="modo-karaoke" type="checkbox" checked />
+            Cerca la versione karaoke (base + testo)
+          </label>
+
+          <div id="risultati" class="risultati"></div>
+        </section>
+
+        <section class="scheda blocco-coda">
+          <h2>
+            In coda <span id="conteggio-coda" class="pillola">0</span>
+            <button id="svuota-coda" class="fantasma mini-azione">Svuota</button>
+          </h2>
+          <div id="coda" class="coda"></div>
+        </section>
+      </aside>
+    </div>
+
+    <script type="module" src="/js/karaoke/main.js"></script>
+  </body>
+</html>

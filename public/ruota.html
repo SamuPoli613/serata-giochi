@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ruota della Fortuna — Serata Giochi</title>
+    <link rel="stylesheet" href="/css/base.css" />
+    <link rel="stylesheet" href="/css/ruota.css" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='26' font-size='26'>🎡</text></svg>"
+    />
+  </head>
+  <body>
+    <header class="barra">
+      <a class="logo" href="/">🎉 Serata <span>Giochi</span></a>
+      <span class="pillola">🎡 Ruota della Fortuna</span>
+      <div class="spazio"></div>
+      <span id="info-round" class="pillola"></span>
+      <button id="nuova-partita" class="fantasma">Nuova partita</button>
+      <a class="bottone fantasma" href="/">← Hub</a>
+    </header>
+
+    <!-- Schermata di preparazione -->
+    <div id="preparazione" class="contenitore">
+      <div class="scheda prep">
+        <h2>Prepara la partita</h2>
+
+        <div class="prep-blocco">
+          <h3>Chi gioca</h3>
+          <div id="scelta-giocatori" class="scelta-giocatori"></div>
+          <p id="avviso-giocatori" class="muto"></p>
+        </div>
+
+        <div class="prep-griglia">
+          <label class="campo">
+            <span>Quanti enigmi</span>
+            <select id="numero-round">
+              <option value="3">3 round</option>
+              <option value="5" selected>5 round</option>
+              <option value="8">8 round</option>
+              <option value="12">12 round</option>
+            </select>
+          </label>
+
+          <label class="campo">
+            <span>Argomenti</span>
+            <select id="filtro-tag">
+              <option value="">Tutto mescolato</option>
+              <option value="nayt">Solo Nayt</option>
+              <option value="rap">Solo rap italiano</option>
+              <option value="cultura">Meme, slang e cultura giovane</option>
+              <option value="classico">Proverbi e classici</option>
+            </select>
+          </label>
+        </div>
+
+        <button id="avvia" class="primario grande" style="width: 100%; margin-top: 8px">
+          🎡 Inizia a giocare
+        </button>
+        <p class="muto" style="font-size: 0.86rem; margin-bottom: 0">
+          I punti finiscono nella classifica della serata insieme al karaoke.
+        </p>
+      </div>
+    </div>
+
+    <!-- Tavolo di gioco -->
+    <div id="tavolo" class="tavolo nascosto">
+      <section class="colonna-ruota">
+        <canvas id="canvas-ruota"></canvas>
+        <div id="esito-giro" class="esito-giro">—</div>
+        <button id="cmd-gira" class="primario grande larga">🎡 GIRA (spazio)</button>
+        <div class="azioni-secondarie">
+          <button id="cmd-vocale">🛒 Compra vocale · 250</button>
+          <button id="cmd-risolvi" class="oro">💡 Risolvi</button>
+        </div>
+      </section>
+
+      <section class="colonna-centro">
+        <div class="categoria">
+          <span class="etichetta">Categoria</span>
+          <h2 id="categoria">—</h2>
+        </div>
+
+        <div id="tabellone" class="tabellone"></div>
+
+        <div id="messaggio-fase" class="messaggio-fase"></div>
+
+        <div id="tastiera" class="tastiera"></div>
+
+        <div class="comandi-host">
+          <span class="muto">Comandi host:</span>
+          <button id="cmd-annulla" class="fantasma mini">↶ Annulla</button>
+          <button id="cmd-passa" class="fantasma mini">➡️ Passa turno</button>
+          <button id="cmd-rivela" class="fantasma mini">👁️ Rivela lettera</button>
+          <button id="cmd-salta" class="fantasma mini">⏭️ Salta enigma</button>
+        </div>
+      </section>
+
+      <aside class="colonna-punti">
+        <div class="scheda">
+          <h2>Giocatori</h2>
+          <div id="pannello-giocatori" class="pannello-giocatori"></div>
+        </div>
+        <div class="scheda">
+          <h2>Cronaca</h2>
+          <div id="registro" class="registro"></div>
+        </div>
+      </aside>
+    </div>
+
+    <script type="module" src="/js/ruota/main.js"></script>
+  </body>
+</html>

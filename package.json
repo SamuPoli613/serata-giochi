@@ -1,0 +1,12 @@
+{
+  "name": "serata-giochi",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Karaoke e Ruota della Fortuna da usare in locale, condividendo lo schermo su Discord.",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

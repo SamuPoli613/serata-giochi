@@ -1,0 +1,9 @@
+# La chiave YouTube e' personale: non deve mai finire su GitHub.
+.env
+
+# Spazzatura di sistema
+node_modules/
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log

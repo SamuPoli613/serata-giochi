@@ -1,0 +1,4 @@
+# Se il progetto passa da git, avvia.bat deve conservare le fine riga di
+# Windows: cmd.exe puo' sbagliare a leggere un .bat con fine riga Unix.
+* text=auto eol=lf
+*.bat text eol=crlf

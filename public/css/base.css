@@ -1,0 +1,379 @@
+/* Sistema di stile condiviso.
+   Tarato per essere letto attraverso la compressione video di Discord:
+   testo grande, contrasti alti, niente grigio su grigio. */
+
+:root {
+  --bg: #08080d;
+  --bg-2: #0f0f18;
+  --surface: #16161f;
+  --surface-2: #20202e;
+  --bordo: #2e2e42;
+  --testo: #f5f5fa;
+  --muto: #a0a0bc;
+  --accento: #ff2d6f;
+  --accento-2: #ffc94a;
+  --viola: #a45cff;
+  --ok: #35d07f;
+  --male: #ff4d4d;
+
+  --r: 14px;
+  --r-s: 9px;
+  --ombra: 0 10px 34px rgba(0, 0, 0, 0.55);
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(1100px 700px at 12% -10%, rgba(164, 92, 255, 0.16), transparent 60%),
+    radial-gradient(900px 600px at 88% 8%, rgba(255, 45, 111, 0.14), transparent 62%),
+    var(--bg);
+  color: var(--testo);
+  font-family: var(--font);
+  font-size: 17px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+a {
+  color: var(--accento-2);
+}
+
+/* --- Impalcatura ---------------------------------------------------- */
+
+.contenitore {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 26px 22px 60px;
+}
+
+.barra {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 14px 22px;
+  background: rgba(12, 12, 20, 0.82);
+  border-bottom: 1px solid var(--bordo);
+  backdrop-filter: blur(10px);
+  position: sticky;
+  top: 0;
+  z-index: 40;
+}
+
+.barra .logo {
+  font-weight: 900;
+  font-size: 1.15rem;
+  letter-spacing: -0.03em;
+  text-decoration: none;
+  color: var(--testo);
+}
+
+.barra .logo span {
+  background: linear-gradient(92deg, var(--accento), var(--accento-2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.spazio {
+  flex: 1;
+}
+
+.scheda {
+  background: linear-gradient(180deg, var(--surface), var(--bg-2));
+  border: 1px solid var(--bordo);
+  border-radius: var(--r);
+  padding: 20px;
+  box-shadow: var(--ombra);
+}
+
+.scheda > h2 {
+  font-size: 1.05rem;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--muto);
+  margin-bottom: 14px;
+}
+
+/* --- Controlli ------------------------------------------------------ */
+
+button,
+.bottone {
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--testo);
+  background: var(--surface-2);
+  border: 1px solid var(--bordo);
+  border-radius: var(--r-s);
+  padding: 11px 17px;
+  cursor: pointer;
+  transition: transform 0.08s ease, background 0.15s ease, border-color 0.15s ease;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  justify-content: center;
+}
+
+button:hover:not(:disabled),
+.bottone:hover {
+  background: #2b2b3d;
+  border-color: #444463;
+}
+
+button:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+button:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+button.primario {
+  background: linear-gradient(92deg, var(--accento), #ff5f45);
+  border-color: transparent;
+  color: #fff;
+}
+
+button.primario:hover:not(:disabled) {
+  background: linear-gradient(92deg, #ff4680, #ff7259);
+}
+
+button.oro {
+  background: linear-gradient(92deg, var(--accento-2), #ffa53d);
+  border-color: transparent;
+  color: #2a1a00;
+}
+
+button.fantasma {
+  background: transparent;
+}
+
+button.grande {
+  font-size: 1.15rem;
+  padding: 15px 26px;
+}
+
+input[type="text"],
+input[type="search"],
+select {
+  font-family: inherit;
+  font-size: 1rem;
+  color: var(--testo);
+  background: #0d0d15;
+  border: 1px solid var(--bordo);
+  border-radius: var(--r-s);
+  padding: 12px 14px;
+  width: 100%;
+}
+
+input:focus,
+select:focus,
+button:focus-visible {
+  outline: 2px solid var(--viola);
+  outline-offset: 1px;
+}
+
+input::placeholder {
+  color: #6a6a86;
+}
+
+label.riga-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  cursor: pointer;
+  user-select: none;
+  color: var(--muto);
+  font-weight: 600;
+}
+
+label.riga-check input {
+  width: 19px;
+  height: 19px;
+  accent-color: var(--accento);
+}
+
+.pillola {
+  display: inline-block;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  border: 1px solid var(--bordo);
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--muto);
+}
+
+.muto {
+  color: var(--muto);
+}
+
+.vuoto {
+  color: var(--muto);
+  text-align: center;
+  padding: 26px 14px;
+  font-style: italic;
+}
+
+/* --- Toast ---------------------------------------------------------- */
+
+#toast-area {
+  position: fixed;
+  bottom: 22px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 200;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  align-items: center;
+  pointer-events: none;
+}
+
+.toast {
+  background: #23233a;
+  border: 1px solid var(--bordo);
+  border-left: 4px solid var(--viola);
+  border-radius: var(--r-s);
+  padding: 13px 19px;
+  font-weight: 700;
+  box-shadow: var(--ombra);
+  animation: entra 0.22s ease;
+  max-width: 82vw;
+}
+
+.toast.ok {
+  border-left-color: var(--ok);
+}
+.toast.male {
+  border-left-color: var(--male);
+}
+.toast.avviso {
+  border-left-color: var(--accento-2);
+}
+
+@keyframes entra {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+/* --- Modale --------------------------------------------------------- */
+
+.velo {
+  position: fixed;
+  inset: 0;
+  background: rgba(4, 4, 9, 0.82);
+  backdrop-filter: blur(5px);
+  z-index: 150;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 22px;
+  animation: sfuma 0.16s ease;
+}
+
+@keyframes sfuma {
+  from {
+    opacity: 0;
+  }
+}
+
+.modale {
+  background: linear-gradient(180deg, var(--surface), var(--bg-2));
+  border: 1px solid var(--bordo);
+  border-radius: var(--r);
+  box-shadow: var(--ombra);
+  padding: 26px;
+  width: min(620px, 100%);
+  max-height: 88vh;
+  overflow: auto;
+}
+
+/* --- Classifica ----------------------------------------------------- */
+
+.classifica {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.classifica .voce {
+  display: grid;
+  grid-template-columns: 40px 1fr auto;
+  align-items: center;
+  gap: 13px;
+  padding: 11px 14px;
+  background: var(--surface-2);
+  border: 1px solid var(--bordo);
+  border-radius: var(--r-s);
+}
+
+.classifica .voce.podio-1 {
+  border-color: var(--accento-2);
+  background: linear-gradient(92deg, rgba(255, 201, 74, 0.16), var(--surface-2));
+}
+.classifica .voce.podio-2 {
+  border-color: #9aa6c2;
+}
+.classifica .voce.podio-3 {
+  border-color: #c98a52;
+}
+
+.classifica .pos {
+  font-size: 1.25rem;
+  font-weight: 900;
+  text-align: center;
+  color: var(--muto);
+}
+.classifica .podio-1 .pos {
+  color: var(--accento-2);
+}
+
+.classifica .nome {
+  font-weight: 800;
+  font-size: 1.08rem;
+}
+
+.classifica .dettaglio {
+  font-size: 0.8rem;
+  color: var(--muto);
+  font-weight: 600;
+}
+
+.classifica .punti {
+  font-size: 1.3rem;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 720px) {
+  body {
+    font-size: 16px;
+  }
+  .contenitore {
+    padding: 18px 14px 50px;
+  }
+}

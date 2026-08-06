@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Serata Giochi</title>
+    <link rel="stylesheet" href="/css/base.css" />
+    <link rel="stylesheet" href="/css/hub.css" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='26' font-size='26'>🎉</text></svg>"
+    />
+  </head>
+  <body>
+    <div class="contenitore">
+      <div class="intestazione-hub">
+        <h1>Serata <span>Giochi</span></h1>
+        <p class="muto">
+          Karaoke e Ruota della Fortuna. Condividi questa finestra su Discord e si parte.
+        </p>
+      </div>
+
+      <div class="giochi">
+        <a class="carta-gioco karaoke" href="/karaoke">
+          <div class="emoji">🎤</div>
+          <h2>Karaoke</h2>
+          <p>Cerca le canzoni, fai la coda, e a fine pezzo si vota la performance.</p>
+          <span class="vai">Entra →</span>
+        </a>
+        <a class="carta-gioco ruota" href="/ruota">
+          <div class="emoji">🎡</div>
+          <h2>Ruota della Fortuna</h2>
+          <p>Regole classiche, con enigmi su Nayt, rap italiano, meme e proverbi.</p>
+          <span class="vai">Entra →</span>
+        </a>
+      </div>
+
+      <div class="colonne">
+        <section class="scheda">
+          <h2>Giocatori</h2>
+          <form id="form-giocatore" class="riga-aggiungi">
+            <input
+              id="nome-giocatore"
+              type="text"
+              placeholder="Nome del giocatore…"
+              autocomplete="off"
+              maxlength="22"
+            />
+            <button class="primario" type="submit">Aggiungi</button>
+          </form>
+          <div id="lista-giocatori" class="lista-giocatori"></div>
+          <p class="muto suggerimento">
+            Servono almeno 2 giocatori per la ruota. I punti dei due giochi finiscono
+            nella stessa classifica.
+          </p>
+        </section>
+
+        <section class="scheda">
+          <h2>Classifica della serata</h2>
+          <div id="classifica" class="classifica"></div>
+          <div class="azioni-classifica">
+            <button id="azzera-punti" class="fantasma">Azzera i punti</button>
+            <button id="azzera-tutto" class="fantasma">Cancella tutto</button>
+          </div>
+        </section>
+      </div>
+
+      <section class="scheda storico-scheda">
+        <h2>Ultime esibizioni</h2>
+        <div id="storico"></div>
+      </section>
+    </div>
+
+    <script type="module" src="/js/hub.js"></script>
+  </body>
+</html>
