@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Intesa Vincente — Serata Giochi</title>
+    <link rel="stylesheet" href="/css/base.css" />
+    <link rel="stylesheet" href="/css/intesa.css" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='26' font-size='26'>🤝</text></svg>"
+    />
+  </head>
+  <body>
+    <header class="barra">
+      <a class="logo" href="/">🎉 Serata <span>Giochi</span></a>
+      <span class="pillola">🤝 Intesa Vincente</span>
+      <div class="spazio"></div>
+      <span id="info-manche" class="pillola"></span>
+      <button id="nuova-partita" class="fantasma">Nuova partita</button>
+      <a class="bottone fantasma" href="/">← Hub</a>
+    </header>
+
+    <!-- Schermata di preparazione -->
+    <div id="preparazione" class="contenitore">
+      <div class="scheda prep">
+        <h2>Prepara la partita</h2>
+
+        <div class="prep-blocco">
+          <div class="riga-titolo">
+            <h3>Squadre</h3>
+            <div class="riga-titolo-azioni">
+              <label class="campo-inline">
+                <span>Quante</span>
+                <select id="numero-squadre"></select>
+              </label>
+              <button id="dividi" class="fantasma mini">🎲 Dividi a caso</button>
+            </div>
+          </div>
+          <div id="squadre" class="squadre"></div>
+          <p id="avviso-squadre" class="muto"></p>
+        </div>
+
+        <div class="prep-griglia">
+          <label class="campo">
+            <span>Quante manche</span>
+            <select id="numero-manche">
+              <option value="1">1 manche</option>
+              <option value="2" selected>2 manche</option>
+              <option value="3">3 manche</option>
+            </select>
+          </label>
+
+          <label class="campo">
+            <span>Durata del turno</span>
+            <select id="durata">
+              <option value="45">45 secondi</option>
+              <option value="60" selected>60 secondi</option>
+              <option value="90">90 secondi</option>
+            </select>
+          </label>
+
+          <label class="campo">
+            <span>Passi per turno</span>
+            <select id="passi">
+              <option value="2">2 passi</option>
+              <option value="3" selected>3 passi</option>
+              <option value="5">5 passi</option>
+            </select>
+          </label>
+
+          <label class="campo">
+            <span>Argomenti</span>
+            <select id="filtro-tag">
+              <option value="">Tutto mescolato</option>
+              <optgroup label="Gruppi grandi">
+                <option value="nayt">Solo Nayt</option>
+                <option value="rap">Solo rap italiano</option>
+                <option value="schermo">Film, serie TV e anime</option>
+                <option value="cultura">Meme, slang e cultura giovane</option>
+                <option value="classico">Proverbi e classici</option>
+              </optgroup>
+              <optgroup label="Argomenti singoli">
+                <option value="film">Film</option>
+                <option value="serie">Serie TV</option>
+                <option value="anime">Anime e manga</option>
+                <option value="giochi">Videogiochi e giochi</option>
+                <option value="sport">Sport e fantacalcio</option>
+                <option value="social">Social, meme e slang</option>
+                <option value="scuola">Scuola e università</option>
+                <option value="serata">Frasi da serata</option>
+                <option value="musica">Musica italiana</option>
+                <option value="estate">Estate e stagioni</option>
+                <option value="cibo">Cibo italiano</option>
+                <option value="casa">Casa e famiglia</option>
+                <option value="proverbi">Proverbi e modi di dire</option>
+              </optgroup>
+            </select>
+          </label>
+        </div>
+
+        <button id="avvia" class="primario grande" style="width: 100%; margin-top: 8px">
+          🤝 Inizia a giocare
+        </button>
+        <p class="muto" style="font-size: 0.86rem; margin-bottom: 0">
+          Due compagni vedono la parola e la fanno indovinare al terzo, che deve girarsi
+          dallo schermo. Una parola alla volta a testa, senza dire la parola né mimarla.
+          Ogni parola indovinata vale 100 punti, e vanno a tutta la squadra.
+        </p>
+      </div>
+    </div>
+
+    <!-- Tavolo di gioco -->
+    <div id="tavolo" class="tavolo nascosto">
+      <section class="colonna-gioco">
+        <div id="intestazione-turno" class="intestazione-turno"></div>
+
+        <div id="scena" class="scena"></div>
+
+        <div class="cruscotto">
+          <div class="tempo">
+            <div class="barra-tempo"><div id="riempimento" class="riempimento"></div></div>
+            <div id="secondi" class="secondi">—</div>
+          </div>
+          <div class="contatore">
+            <span class="etichetta">Passi</span>
+            <strong id="passi-rimasti">—</strong>
+          </div>
+          <div class="contatore">
+            <span class="etichetta">Punti turno</span>
+            <strong id="punti-turno">—</strong>
+          </div>
+        </div>
+
+        <div id="messaggio-fase" class="messaggio-fase"></div>
+
+        <div class="comandi">
+          <button id="cmd-indovinata" class="verde grande larga">
+            ✅ INDOVINATA (invio)
+          </button>
+          <div class="azioni-secondarie">
+            <button id="cmd-passo">⏭️ Passo (P)</button>
+            <button id="cmd-brucia">❌ Parola bruciata (X)</button>
+          </div>
+          <button id="cmd-via" class="primario grande larga" style="margin-top: 10px">
+            ▶️ VIA (spazio)
+          </button>
+        </div>
+
+        <div class="comandi-host">
+          <span class="muto">Comandi host:</span>
+          <button id="cmd-annulla" class="fantasma mini">↶ Annulla</button>
+          <button id="cmd-stop" class="fantasma mini">⏹️ Chiudi il turno</button>
+        </div>
+      </section>
+
+      <aside class="colonna-punti">
+        <div class="scheda">
+          <h2>Squadre</h2>
+          <div id="pannello-squadre" class="pannello-squadre"></div>
+        </div>
+        <div class="scheda">
+          <h2>Parole del turno</h2>
+          <div id="parole-turno" class="parole-turno"></div>
+        </div>
+      </aside>
+    </div>
+
+    <script type="module" src="/js/intesa/main.js"></script>
+  </body>
+</html>

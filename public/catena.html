@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Reazione a Catena — Serata Giochi</title>
+    <link rel="stylesheet" href="/css/base.css" />
+    <link rel="stylesheet" href="/css/catena.css" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='26' font-size='26'>🔗</text></svg>"
+    />
+  </head>
+  <body>
+    <header class="barra">
+      <a class="logo" href="/">🎉 Serata <span>Giochi</span></a>
+      <span class="pillola">🔗 Reazione a Catena</span>
+      <div class="spazio"></div>
+      <span id="info-catena" class="pillola"></span>
+      <button id="nuova-partita" class="fantasma">Nuova partita</button>
+      <a class="bottone fantasma" href="/">← Hub</a>
+    </header>
+
+    <!-- Schermata di preparazione -->
+    <div id="preparazione" class="contenitore">
+      <div class="scheda prep">
+        <h2>Prepara la partita</h2>
+
+        <div class="prep-blocco">
+          <h3>Chi gioca</h3>
+          <div id="scelta-giocatori" class="scelta-giocatori"></div>
+          <p id="avviso-giocatori" class="muto"></p>
+        </div>
+
+        <div class="prep-griglia">
+          <label class="campo">
+            <span>Quante catene</span>
+            <select id="numero-catene">
+              <option value="1">1 catena</option>
+              <option value="2">2 catene</option>
+              <option value="3" selected>3 catene</option>
+              <option value="5">5 catene</option>
+            </select>
+          </label>
+
+          <label class="campo">
+            <span>Ritmo</span>
+            <select id="ritmo">
+              <option value="40">Rilassato · 40 secondi</option>
+              <option value="30" selected>Normale · 30 secondi</option>
+              <option value="20">Veloce · 20 secondi</option>
+            </select>
+          </label>
+
+          <label class="campo campo-largo">
+            <span>Argomenti</span>
+            <select id="filtro-tag">
+              <option value="">Tutto mescolato</option>
+              <optgroup label="Gruppi grandi">
+                <option value="nayt">Solo Nayt</option>
+                <option value="rap">Solo rap italiano</option>
+                <option value="schermo">Film, serie TV e anime</option>
+                <option value="cultura">Meme, slang e cultura giovane</option>
+                <option value="classico">Proverbi e classici</option>
+              </optgroup>
+              <optgroup label="Argomenti singoli">
+                <option value="film">Film</option>
+                <option value="serie">Serie TV</option>
+                <option value="anime">Anime e manga</option>
+                <option value="giochi">Videogiochi e giochi</option>
+                <option value="sport">Sport e fantacalcio</option>
+                <option value="social">Social, meme e slang</option>
+                <option value="scuola">Scuola e università</option>
+                <option value="serata">Frasi da serata</option>
+                <option value="musica">Musica italiana</option>
+                <option value="estate">Estate e stagioni</option>
+                <option value="cibo">Cibo italiano</option>
+                <option value="casa">Casa e famiglia</option>
+                <option value="proverbi">Proverbi e modi di dire</option>
+              </optgroup>
+            </select>
+          </label>
+        </div>
+
+        <button id="avvia" class="primario grande" style="width: 100%; margin-top: 8px">
+          🔗 Inizia a giocare
+        </button>
+        <p class="muto" style="font-size: 0.86rem; margin-bottom: 0">
+          Otto parole per catena. Le lettere si scoprono da sole: prima la dicono, più
+          vale. I punti finiscono nella classifica della serata.
+        </p>
+      </div>
+    </div>
+
+    <!-- Tavolo di gioco -->
+    <div id="tavolo" class="tavolo nascosto">
+      <section class="colonna-gioco">
+        <div id="anelli" class="anelli"></div>
+
+        <div class="categoria">
+          <span class="etichetta">Categoria</span>
+          <h2 id="categoria">—</h2>
+        </div>
+
+        <div id="tabellone" class="tabellone"></div>
+
+        <div class="cruscotto">
+          <div class="tempo">
+            <div class="barra-tempo"><div id="riempimento" class="riempimento"></div></div>
+            <div id="secondi" class="secondi">—</div>
+          </div>
+          <div class="valore">
+            <span class="etichetta">Vale</span>
+            <strong id="valore">—</strong>
+          </div>
+        </div>
+
+        <div id="messaggio-fase" class="messaggio-fase"></div>
+
+        <div class="comandi">
+          <button id="cmd-via" class="primario grande larga">▶️ VIA (spazio)</button>
+          <div class="azioni-secondarie">
+            <button id="cmd-lettera">👁️ Scopri lettera</button>
+            <button id="cmd-nessuno">🚫 Non l’ha detta nessuno</button>
+          </div>
+        </div>
+
+        <div class="chi-lha-detta">
+          <span class="etichetta">Chi l’ha detta?</span>
+          <div id="bottoni-giocatori" class="bottoni-giocatori"></div>
+        </div>
+
+        <div class="comandi-host">
+          <span class="muto">Comandi host:</span>
+          <button id="cmd-annulla" class="fantasma mini">↶ Annulla</button>
+          <button id="cmd-salta" class="fantasma mini">⏭️ Salta parola</button>
+        </div>
+      </section>
+
+      <aside class="colonna-punti">
+        <div class="scheda">
+          <h2>Punteggi</h2>
+          <div id="pannello-giocatori" class="pannello-giocatori"></div>
+        </div>
+        <div class="scheda">
+          <h2>Cronaca</h2>
+          <div id="registro" class="registro"></div>
+        </div>
+      </aside>
+    </div>
+
+    <script type="module" src="/js/catena/main.js"></script>
+  </body>
+</html>
