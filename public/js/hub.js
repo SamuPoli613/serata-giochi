@@ -91,7 +91,7 @@ function disegnaClassifica() {
             {},
             `🎤 ${g.puntiKaraoke.toFixed(1)} (${Math.round(
               g.puntiKaraoke * SCALA_KARAOKE
-            )} pt)  ·  🎡 ${g.puntiRuota} pt`
+            )} pt)  ·  🎡 ${g.puntiRuota}  ·  🔗 ${g.puntiCatena}  ·  🤝 ${g.puntiIntesa}`
           )
         ),
         el('div.punti', {}, String(g.totale))

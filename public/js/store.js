@@ -7,9 +7,23 @@
 const CHIAVE = 'serata-giochi-v1';
 
 const vuoto = () => ({
-  giocatori: [], // { id, nome, puntiKaraoke, puntiRuota }
+  giocatori: [], // { id, nome, puntiKaraoke, puntiRuota, puntiCatena, puntiIntesa }
   storico: [], // { chi, titolo, voto, quando } — canzoni gia' cantate
 });
+
+/**
+ * I salvataggi vecchi non hanno i punti dei giochi aggiunti dopo: senza questo
+ * un giocatore salvato prima della catena farebbe NaN nella classifica.
+ */
+function normalizzaGiocatore(g) {
+  return {
+    ...g,
+    puntiKaraoke: Number(g.puntiKaraoke) || 0,
+    puntiRuota: Number(g.puntiRuota) || 0,
+    puntiCatena: Number(g.puntiCatena) || 0,
+    puntiIntesa: Number(g.puntiIntesa) || 0,
+  };
+}
 
 function carica() {
   try {
@@ -17,7 +31,9 @@ function carica() {
     if (!grezzo) return vuoto();
     const dati = JSON.parse(grezzo);
     return {
-      giocatori: Array.isArray(dati.giocatori) ? dati.giocatori : [],
+      giocatori: Array.isArray(dati.giocatori)
+        ? dati.giocatori.map(normalizzaGiocatore)
+        : [],
       storico: Array.isArray(dati.storico) ? dati.storico : [],
     };
   } catch {
@@ -66,6 +82,8 @@ export function aggiungiGiocatore(nome) {
     nome: pulito,
     puntiKaraoke: 0,
     puntiRuota: 0,
+    puntiCatena: 0,
+    puntiIntesa: 0,
   };
   stato.giocatori.push(g);
   salva();
@@ -99,6 +117,21 @@ export function aggiungiPuntiRuota(id, punti) {
   salva();
 }
 
+export function aggiungiPuntiCatena(id, punti) {
+  const g = giocatore(id);
+  if (!g) return;
+  g.puntiCatena += punti;
+  salva();
+}
+
+/** L'intesa e' a squadre: questi punti arrivano uguali a tutti i compagni. */
+export function aggiungiPuntiIntesa(id, punti) {
+  const g = giocatore(id);
+  if (!g) return;
+  g.puntiIntesa += punti;
+  salva();
+}
+
 export function registraEsibizione(voce) {
   stato.storico.unshift({ ...voce, quando: Date.now() });
   stato.storico = stato.storico.slice(0, 60);
@@ -111,9 +144,10 @@ export function storico() {
 
 /**
  * Classifica unica della serata.
- * I punti della ruota sono migliaia, i voti del karaoke sono decimi: sommarli
- * grezzi farebbe sparire il karaoke. Il karaoke viene quindi scalato a punti
- * "da ruota" (1 stella = 100) cosi' i due giochi pesano in modo comparabile.
+ * I punti di ruota, catena e intesa sono migliaia, i voti del karaoke sono
+ * decimi: sommarli grezzi farebbe sparire il karaoke. Il karaoke viene quindi
+ * scalato a punti "da ruota" (1 stella = 100) cosi' i giochi pesano in modo
+ * comparabile.
  */
 export const SCALA_KARAOKE = 100;
 
@@ -121,7 +155,9 @@ export function classifica() {
   return [...stato.giocatori]
     .map((g) => ({
       ...g,
-      totale: Math.round(g.puntiKaraoke * SCALA_KARAOKE + g.puntiRuota),
+      totale: Math.round(
+        g.puntiKaraoke * SCALA_KARAOKE + g.puntiRuota + g.puntiCatena + g.puntiIntesa
+      ),
     }))
     .sort((a, b) => b.totale - a.totale);
 }
@@ -130,6 +166,8 @@ export function azzeraPunti() {
   stato.giocatori.forEach((g) => {
     g.puntiKaraoke = 0;
     g.puntiRuota = 0;
+    g.puntiCatena = 0;
+    g.puntiIntesa = 0;
   });
   stato.storico = [];
   salva();
