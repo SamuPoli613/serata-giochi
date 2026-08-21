@@ -1,6 +1,7 @@
 # 🎉 Serata Giochi
 
-Karaoke + Ruota della Fortuna, da far girare sul proprio PC e condividere su Discord.
+Karaoke, Ruota della Fortuna, Reazione a Catena e Intesa Vincente, da far girare
+sul proprio PC e condividere su Discord.
 
 Nessuna dipendenza da installare: serve solo Node.js.
 
@@ -29,7 +30,7 @@ Per fermarlo: `CTRL+C`, oppure chiudi la finestra.
 
 ## Come funziona la serata
 
-1. Nella **Hub** aggiungi i nomi di chi gioca. Karaoke e Ruota usano lo stesso
+1. Nella **Hub** aggiungi i nomi di chi gioca. I quattro giochi usano lo stesso
    elenco e alimentano **una sola classifica**.
 2. Condividi la finestra del browser su Discord (vedi sotto).
 3. Si gioca. Clicchi tu: gli altri guardano lo schermo condiviso e ti dicono
@@ -106,7 +107,93 @@ Apri `data/puzzles.json` e copia una riga:
 - `tag` — uno o più fra `nayt`, `rap`, `cultura`, `classico`: alimentano il
   filtro degli argomenti nella schermata di preparazione.
 
-Ci sono già **204 enigmi**. Basta ricaricare la pagina dopo aver salvato.
+Ci sono già **1000 enigmi**. Basta ricaricare la pagina dopo aver salvato.
+
+---
+
+## 🔗 Reazione a Catena
+
+Una parola alla volta, coperta: si scopre **una lettera ogni 4 secondi** mentre
+il tempo scende. Chi la indovina a voce se la prende — e prima la dice, più vale.
+
+- Otto parole fanno una **catena**. Sopra al tabellone vedi gli anelli già
+  chiusi, chi li ha presi e quanto valevano.
+- L'unico aiuto è la **categoria** scritta sopra al tabellone (`Anime e manga`,
+  `Cibo italiano`, `Proverbi`…). Il resto lo fanno le lettere.
+- Una parola tutta coperta vale **200**; ogni lettera scoperta la sgonfia di 25,
+  fino a un minimo di 25. L'ultima lettera non si scopre mai da sola.
+- **Reazione a catena**: se lo stesso giocatore prende più anelli di fila, il
+  moltiplicatore sale — ×1,5, ×2, ×2,5, fino a ×3. Basta che l'anello dopo lo
+  prenda un altro, o che non lo prenda nessuno, e la serie riparte da uno.
+- A fine catena, chi ha preso più anelli incassa **500** di bonus. In caso di
+  parità niente bonus.
+
+Clicchi tu: quando qualcuno la urla, premi il suo nome (o il numero del tasto).
+
+| Tasto | Effetto |
+|---|---|
+| `Spazio` | Fa partire il tempo, mette in pausa, passa alla parola dopo |
+| `1`–`9` | Assegna l'anello al giocatore in quella posizione |
+| `0` | Nessuno l'ha detta: si scopre e si va avanti |
+| `L` | Scopre subito una lettera in più |
+
+I **comandi host** in fondo (Annulla, Salta parola) servono quando sbagli un
+clic. *Annulla* riporta indietro anche i punti e rimette in pausa.
+
+### Aggiungere parole
+
+Apri `data/parole.json` e copia una riga:
+
+```json
+{ "parola": "HABITAT", "categoria": "Mondo Nayt", "tag": ["nayt", "rap"] }
+```
+
+- `parola` — in MAIUSCOLO, una parola sola, meglio da 4 lettere in su. Accenti
+  dove servono: il gioco li gestisce da solo.
+- `categoria` — l'etichetta sopra al tabellone: è l'unico indizio, quindi deve
+  indirizzare senza svelare.
+- `tag` — gli stessi della ruota, così i due giochi condividono il filtro degli
+  argomenti.
+
+Ci sono già **1000 parole**, dagli stessi ambiti degli enigmi della ruota: Nayt
+e rap italiano, film, serie TV, anime, videogiochi, sport, social e slang, meme,
+scuola, serate, cibo, musica, estate, casa, proverbi e modi di dire.
+
+---
+
+## 🤝 Intesa Vincente
+
+Il gioco finale della Reazione a Catena, a **squadre da tre**: due compagni
+vedono la parola sullo schermo e la fanno indovinare al terzo, che deve
+**girarsi**. Sessanta secondi e tre passi per turno.
+
+Il vincolo dello schermo condiviso è vero anche qui: chi indovina non deve
+guardare. Il gioco lo dice a chiare lettere prima di ogni turno — la parola esce
+solo dopo che premi **VIA**, e in pausa sparisce, così ci si può voltare senza
+sbirciare.
+
+- Le squadre le fai nella schermata di preparazione: **🎲 Dividi a caso** oppure
+  a mano, cliccando il numero della squadra accanto a ogni nome. Chi resta fuori
+  si mette su *fuori*.
+- **L'indovino cambia a ogni manche**: in tre manche girano tutti.
+- Ogni parola indovinata vale **100 punti**, che vanno a tutta la squadra.
+- **Passo**: tre a turno. Non costa punti, costa tempo.
+- **Parola bruciata**: se chi suggerisce dice la parola, un pezzo di parola o la
+  mima, premi ❌ — la parola non vale e non consuma un passo.
+
+Le regole del suggerimento sono quelle della TV: **una parola alla volta a
+testa**, a turno fra i due compagni; niente gesti, niente traduzioni, niente
+parti della parola. L'arbitro sei tu.
+
+| Tasto | Effetto |
+|---|---|
+| `Invio` o `1` | Indovinata: +100 e avanti |
+| `P` o `2` | Passo |
+| `X` o `0` | Parola bruciata |
+| `Spazio` | Via, pausa, prossimo turno |
+
+Le parole sono le stesse della catena (`data/parole.json`), con lo stesso filtro
+degli argomenti.
 
 ---
 
@@ -163,16 +250,21 @@ In ogni caso **incollare un link YouTube funziona sempre**, anche se la ricerca
 ```
 server.js              file statici + /api/yt/search
 avvia.bat              avviatore per Windows
-data/puzzles.json      i 204 enigmi della ruota
+data/puzzles.json      i 1000 enigmi della ruota
+data/parole.json       le 1000 parole di catena e intesa
 public/
   index.html           Hub: giocatori e classifica
   karaoke.html
   ruota.html
+  catena.html
+  intesa.html
   js/
     store.js           giocatori e punteggi condivisi (localStorage)
     ui.js              toast, modali, suoni
     karaoke/           player, coda, votazione
     ruota/             regole, ruota su canvas, tabellone
+    catena/            regole, tempo, tabellone della parola
+    intesa/            regole a squadre, turni e passi
 ```
 
 I punteggi stanno nel `localStorage` del browser: restano fra una sessione e
