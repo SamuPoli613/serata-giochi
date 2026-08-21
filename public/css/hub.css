@@ -24,7 +24,7 @@
 
 .giochi {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
   gap: 20px;
   margin-bottom: 26px;
 }
@@ -57,6 +57,14 @@
 
 .carta-gioco.ruota::before {
   background: radial-gradient(600px 240px at 20% 0%, var(--viola), transparent 70%);
+}
+
+.carta-gioco.catena::before {
+  background: radial-gradient(600px 240px at 20% 0%, var(--accento-2), transparent 70%);
+}
+
+.carta-gioco.intesa::before {
+  background: radial-gradient(600px 240px at 20% 0%, var(--ok), transparent 70%);
 }
 
 .carta-gioco:hover {
@@ -222,7 +230,6 @@
 }
 
 @media (max-width: 860px) {
-  .giochi,
   .colonne {
     grid-template-columns: 1fr;
   }
